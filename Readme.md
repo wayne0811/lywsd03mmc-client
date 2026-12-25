@@ -4,7 +4,7 @@ The library is based on [LYWSD02](https://github.com/h4/lywsd02) and [lywsd03mmc
 ](https://github.com/uduncanu/lywsd03mmc).
 
 # Installation
-Python >=3.8, <3.13 is required.
+Python >=3.10 is required.
 ```commandline
 pip3 install -r requirements.txt
 ```

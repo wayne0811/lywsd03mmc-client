@@ -92,7 +92,7 @@ class Lywsd03mmcClient:
             address_or_ble_device=self.mac_or_uuid,
             timeout=timeout)
 
-    async def connect(self) -> bool:
+    async def connect(self) -> None:
         return await self.client.connect()
 
     async def get_data(self) -> Lywsd03mmcData:
