@@ -2,57 +2,50 @@ import asyncio
 import struct
 import datetime
 import time
+from dataclasses import dataclass
 
 import async_to_sync as sync
 from bleak import BleakClient, BleakGATTCharacteristic
 
 
+@dataclass
 class Lywsd03mmcData:
-
-    def __init__(self, temperature_row: int, humidity: int, battery_vol: int):
-        self.temperature_row = temperature_row
-        self.hum = humidity
-        self.bat_vol = battery_vol
+    temperature_row: int
+    humidity: int
+    battery_vol: int
 
     @property
     def temperature(self):
         return self.temperature_row / 100
 
     @property
-    def humidity(self):
-        return self.hum
+    def hum(self):
+        return self.humidity
 
     @property
-    def battery_vol(self):
-        return self.bat_vol
+    def bat_vol(self):
+        return self.battery_vol
 
     @property
     def battery_percentage(self):
-        return min(int(round((self.bat_vol / 1000 - 2.1), 2) * 100), 100)
+        return min(int(round((self.battery_vol / 1000 - 2.1), 2) * 100), 100)
 
     def __str__(self):
         return f"temperature_row: {self.temperature_row}, " + \
             f"temperature: {self.temperature}, " + \
             f"hum: {self.humidity}, " + \
-            f"battery_vol: {self.bat_vol}, " + \
+            f"battery_vol: {self.battery_vol}, " + \
             f"battery_percentage: {self.battery_percentage}"
 
 
+@dataclass
 class Lywsd03mmcOneHourHistoryData:
-
-    def __init__(self,
-                 idx_num: int,
-                 timestamp: int,
-                 temperature_row_max: int,
-                 humidity_max: int,
-                 temperature_row_min: int,
-                 humidity_min: int, ):
-        self.idx_num = idx_num
-        self.timestamp = timestamp
-        self.temperature_row_max = temperature_row_max
-        self.humidity_max = humidity_max
-        self.temperature_row_min = temperature_row_min
-        self.humidity_min = humidity_min
+    idx_num: int
+    timestamp: int
+    temperature_row_max: int
+    humidity_max: int
+    temperature_row_min: int
+    humidity_min: int
 
     @property
     def temperature_max(self):
